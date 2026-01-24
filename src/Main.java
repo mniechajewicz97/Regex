@@ -9,23 +9,6 @@ public class Main {
         System.out.println();
         System.out.println("Zadanie 1 z regexów (od czata)");
 
-
-        // Zadanie 3: wyciagnij ID z "Product: TV (ID: 12345)"
-
-        // Zadanie 4: wyciagnij domeny wszystkich emaili
-        String t4 = "Kontakt: a.kowalski@test.pl, bbb@company.com, xx@sub.domain.org";
-
-        // Zadanie 5: sprawdz czy string to poprawny URL (http:// lub https://)
-        String[] urls = {
-                "http://example.com",
-                "https://example.com/path?x=1",
-                "ftp://example.com",
-                "https://",
-                "https://exa mple.com",
-                "example.com"};
-
-
-
                 String text = "Temperatura: -5 stopni, jutro 12, rekord to -30 w 1999 roku";
                 String regex = "-?\\d+";
 
@@ -66,7 +49,7 @@ public class Main {
 
         // Zadanie 2: wyciagnij imie i wiek z "User: Jan Kowalski (age: 28)"
         String data = "User: Jan Kowalski (age: 28)";
-        String regex3 = "User: (\\w+) Kowalski \\(age: (\\d+)\\)";
+        String regex3 = "User: (\\w+) (\\w+) \\(age: (\\d+)\\)";
                         // (\\w+)  → imię
                         // (\\d+)  → wiek
                         // \\( \\) → dosłowne nawiasy;
@@ -74,12 +57,50 @@ public class Main {
         Matcher matcher3 = pattern3.matcher(data);
         if (matcher3.find()) {
             String name = matcher3.group(1);
-            String age = matcher3.group(2);
+            String age = matcher3.group(3);
             System.out.println("name: " + name);
             System.out.println("age: " + age);
         }
+        System.out.println();
+        System.out.println("Zadanie 3 od Adixa");
+        // Zadanie 3: wyciagnij ID z "Product: TV (ID: 12345)"
 
+        String id = "Product: TV (ID: 12345)";
+        String regex4 = "Product: TV \\(ID: (\\d+)\\)";
+        Pattern pattern4 = Pattern.compile(regex4);
+        Matcher matcher4 = pattern4.matcher(id);
+        if (matcher4.find()) {
+            String tvId = matcher4.group(1);
+            System.out.println("ID: " + tvId);
+        }
+        System.out.println();
+        System.out.println("Zadanie 4 od Adixa");
+        // Zadanie 4: wyciagnij domeny wszystkich emaili
 
+        String t4 = "Kontakt: a.kowalski@test.pl, bbb@company.com, xx@sub.domain.org";
+        String regex5 = "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}";
+        Pattern pattern5 = Pattern.compile(regex5);
+        Matcher matcher5 = pattern5.matcher(t4);
+        while (matcher5.find()) {
+            String email = matcher5.group(0);
+            System.out.println("email: " + email);
+        }
+        System.out.println();
+        System.out.println("Zadanie 5 od Adixa");
+        // Zadanie 5: sprawdz czy string to poprawny URL (http:// lub https://)
+        String[] urls = {
+                "http://example.com",
+                "https://example.com/path?x=1",
+                "ftp://example.com",
+                "https://",
+                "https://exa mple.com",
+                "example.com"};
+        for (String url : urls) {
+            if (url.contains("http://")||url.contains("https://")) {
+                System.out.println(url);
+            }
+
+        }
 
     }
         }
