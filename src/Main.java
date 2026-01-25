@@ -1,5 +1,6 @@
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
 public class Main {
     public static void main(String[] args) {
 
@@ -9,25 +10,25 @@ public class Main {
         System.out.println();
         System.out.println("Zadanie 1 z regexów (od czata)");
 
-                String text = "Temperatura: -5 stopni, jutro 12, rekord to -30 w 1999 roku";
-                String regex = "-?\\d+";
+        String text = "Temperatura: -5 stopni, jutro 12, rekord to -30 w 1999 roku";
+        String regex = "-?\\d+";
 
-                Pattern pattern = Pattern.compile(regex);// Pattern to obiekt, który „rozumie” regex
-                                                        // compile()  sprawia, że Java przygotowuje, kompiluje ten wzorzec do użycia
-                                                        // Na tym etapie regex NIE SZUKA – on tylko jest „gotowy”
-                Matcher matcher = pattern.matcher(text);// Matcher łączy regex (Pattern) z KONKRETNYM tekstem
-                                                        // To matcher będzie przechodził po znakach w Stringu
-                                                        // I sprawdzał: „czy tu pasuje?”
+        Pattern pattern = Pattern.compile(regex);// Pattern to obiekt, który „rozumie” regex
+        // compile()  sprawia, że Java przygotowuje, kompiluje ten wzorzec do użycia
+        // Na tym etapie regex NIE SZUKA – on tylko jest „gotowy”
+        Matcher matcher = pattern.matcher(text);// Matcher łączy regex (Pattern) z KONKRETNYM tekstem
+        // To matcher będzie przechodził po znakach w Stringu
+        // I sprawdzał: „czy tu pasuje?”
 
-                while (matcher.find()) { // find() szuka KOLEJNEGO dopasowania w tekście
-                    // Za pierwszym razem: pierwsza liczba
-                    // Za drugim: następna
-                    // Gdy nie ma już dopasowań → zwraca false i pętla się kończy
-                    System.out.println(matcher.group());
-                    // group() zwraca TEN FRAGMENT tekstu, który aktualnie pasował do regexa
-                    // Czyli: "-5", potem "12", potem "-30", potem "1999"
-                    // println wypisuje każde dopasowanie w osobnej linii
-                }
+        while (matcher.find()) { // find() szuka KOLEJNEGO dopasowania w tekście
+            // Za pierwszym razem: pierwsza liczba
+            // Za drugim: następna
+            // Gdy nie ma już dopasowań → zwraca false i pętla się kończy
+            System.out.println(matcher.group());
+            // group() zwraca TEN FRAGMENT tekstu, który aktualnie pasował do regexa
+            // Czyli: "-5", potem "12", potem "-30", potem "1999"
+            // println wypisuje każde dopasowanie w osobnej linii
+        }
         System.out.println();
         System.out.println("Zadanie 1 z regexów od Adixa");
         // Zadanie 1: znajdz wszystkie liczby, takze ujemne (regex: -?\\d+)
@@ -50,9 +51,9 @@ public class Main {
         // Zadanie 2: wyciagnij imie i wiek z "User: Jan Kowalski (age: 28)"
         String data = "User: Jan Kowalski (age: 28)";
         String regex3 = "User: (\\w+) (\\w+) \\(age: (\\d+)\\)";
-                        // (\\w+)  → imię
-                        // (\\d+)  → wiek
-                        // \\( \\) → dosłowne nawiasy;
+        // (\\w+)  → imię
+        // (\\d+)  → wiek
+        // \\( \\) → dosłowne nawiasy;
         Pattern pattern3 = Pattern.compile(regex3);
         Matcher matcher3 = pattern3.matcher(data);
         if (matcher3.find()) {
@@ -99,18 +100,46 @@ public class Main {
         Pattern pattern6 = Pattern.compile(regex6);
         for (String url : urls) {
             Matcher matcher6 = pattern6.matcher(url);
-        if (matcher6.matches()) {                       //matches() — czy CAŁY string pasuje
-            System.out.println("Correct: " + url);      //find() — znajdź fragmenty w tekście
-        }else{
-            System.out.println("Wrong: " + url);
-
-        }
-
-        }
+            if (matcher6.matches()) {                       //matches() — czy CAŁY string pasuje
+                System.out.println("Correct: " + url);      //find() — znajdź fragmenty w tekście
+            } else {
+                System.out.println("Wrong: " + url);
 
             }
 
         }
+        //matches():
+        //Używasz, gdy:
+        //-sprawdzasz poprawność (walidacja)
+        //-interesuje Cię TAK / NIE
+        //-regex ma opisywać całość string
+        //Charakterystyka:
+        //-próbuje dopasować od początku do końca
+        //-nie przesuwa się po tekście
+        //-zwykle używasz z ^ i $
+        //Przykłady:
+        //-czy to poprawny URL
+        //-czy to numer telefonu
+        //-czy hasło spełnia wymagania
+
+        //find():
+        //Używasz, gdy:
+        //-tekst jest długi
+        //-chcesz znaleźć wystąpienia czegoś w środku
+        //-chcesz iterować po wynikach
+        //Charakterystyka:
+        //-szuka kolejnych dopasowań
+        //-za każdym find() matcher przesuwa się dalej
+        //-nie wymaga ^ i $
+        //-często używasz z while
+        //Przykłady:
+        //-znajdź wszystkie maile w tekście
+        //-wyciągnij liczby
+        //-wyciągnij domeny
+
+    }
+
+}
 
 
 
