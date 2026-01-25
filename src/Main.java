@@ -99,8 +99,8 @@ public class Main {
         Pattern pattern6 = Pattern.compile(regex6);
         for (String url : urls) {
             Matcher matcher6 = pattern6.matcher(url);
-        if (matcher6.matches()) {
-            System.out.println("Correct: " + url);
+        if (matcher6.matches()) {                       //matches() — czy CAŁY string pasuje
+            System.out.println("Correct: " + url);      //find() — znajdź fragmenty w tekście
         }else{
             System.out.println("Wrong: " + url);
 
