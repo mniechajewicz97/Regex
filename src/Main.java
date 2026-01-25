@@ -66,11 +66,11 @@ public class Main {
         // Zadanie 3: wyciagnij ID z "Product: TV (ID: 12345)"
 
         String id = "Product: TV (ID: 12345)";
-        String regex4 = "Product: TV \\(ID: (\\d+)\\)";
+        String regex4 = "Product: (\\w+) \\(ID: (\\d+)\\)";
         Pattern pattern4 = Pattern.compile(regex4);
         Matcher matcher4 = pattern4.matcher(id);
         if (matcher4.find()) {
-            String tvId = matcher4.group(1);
+            String tvId = matcher4.group(2);
             System.out.println("ID: " + tvId);
         }
         System.out.println();
@@ -78,11 +78,11 @@ public class Main {
         // Zadanie 4: wyciagnij domeny wszystkich emaili
 
         String t4 = "Kontakt: a.kowalski@test.pl, bbb@company.com, xx@sub.domain.org";
-        String regex5 = "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}";
+        String regex5 = "[A-Za-z0-9._%+-]+(@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})";
         Pattern pattern5 = Pattern.compile(regex5);
         Matcher matcher5 = pattern5.matcher(t4);
         while (matcher5.find()) {
-            String email = matcher5.group(0);
+            String email = matcher5.group(1);
             System.out.println("email: " + email);
         }
         System.out.println();
@@ -95,15 +95,24 @@ public class Main {
                 "https://",
                 "https://exa mple.com",
                 "example.com"};
+        String regex6 = "^https?://[^\\\\s]+$";
+        Pattern pattern6 = Pattern.compile(regex6);
         for (String url : urls) {
-            if (url.contains("http://")||url.contains("https://")) {
-                System.out.println(url);
+            Matcher matcher6 = pattern6.matcher(url);
+        if (matcher6.matches()) {
+            System.out.println("Correct: " + url);
+        }else{
+            System.out.println("Wrong: " + url);
+
+        }
+
+        }
+
             }
 
         }
 
-    }
-        }
+
 
 
 
