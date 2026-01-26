@@ -96,7 +96,7 @@ public class Main {
                 "https://",
                 "https://exa mple.com",
                 "example.com"};
-        String regex6 = "^https?://[^\\\\s]+$";
+        String regex6 = "^https?://[^\\s]+$";
         Pattern pattern6 = Pattern.compile(regex6);
         for (String url : urls) {
             Matcher matcher6 = pattern6.matcher(url);
